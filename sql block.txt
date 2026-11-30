@@ -1,0 +1,26 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+    v_sid STAFF.SID%TYPE := &enter_sid;
+    v_name STAFF.SName%TYPE;
+    v_basic STAFF.BasicPay%TYPE;
+    v_hra NUMBER;
+    v_da NUMBER;
+    v_med NUMBER := 500;
+    v_pf NUMBER;
+    v_gross NUMBER;
+BEGIN
+    SELECT SName, BasicPay INTO v_name, v_basic
+    FROM STAFF 
+    WHERE SID = v_sid;
+
+    v_hra := 0.15 * v_basic;
+    v_da  := 0.50 * v_basic;
+    v_pf  := 0.10 * v_basic;
+    
+    v_gross := v_basic + (v_da + v_hra + v_med) - v_pf;
+
+    DBMS_OUTPUT.PUT_LINE('Staff Name: ' || v_name);
+    DBMS_OUTPUT.PUT_LINE('Gross Pay: Rs. ' || v_gross);
+END;
+/

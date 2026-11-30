@@ -1,0 +1,13 @@
+CREATE TABLE STAFF (
+    SID NUMBER PRIMARY KEY,
+    SName VARCHAR2(50),
+    Dno NUMBER,
+    Dname VARCHAR2(30),
+    Gender VARCHAR2(10),
+    Age NUMBER,
+    BasicPay NUMBER(10,2)
+);
+
+INSERT INTO STAFF VALUES (1, 'Rohan', 10, 'IT', 'Male', 28, 30000);
+INSERT INTO STAFF VALUES (2, 'Priya', 20, 'HR', 'Female', 32, 40000);
+COMMIT;
